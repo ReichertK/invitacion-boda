@@ -23,7 +23,7 @@ export const guests: Record<string, Guest> = {
   rocio: { id: 'rocio', name: 'Rocío', passes: 1, gender: 'f' },
   nicolas: { id: 'nicolas', name: 'Nicolás', passes: 1, gender: 'm' },
   ezequiel: { id: 'ezequiel', name: 'Ezequiel', passes: 1, gender: 'm' },
-  carina: { id: 'carina', name: 'Carina', passes: 1, gender: 'f' },
+  carina: { id: 'carina', name: 'Karina', passes: 1, gender: 'f' },
   'mariano-y-agustina': { id: 'mariano-y-agustina', name: 'Mariano y Agustina', passes: 2 },
   gabriela: { id: 'gabriela', name: 'Gabriela', passes: 1, gender: 'f' },
   'nerea-atahualpa-y-massimo': {
