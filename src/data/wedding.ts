@@ -81,7 +81,7 @@ export const wedding = {
     {
       question: '¿Hasta cuándo puedo confirmar?',
       answer:
-        'Pedimos confirmar antes del 31 de agosto de 2026. Además, te pedimos reconfirmar el 16 de enero.',
+        'Pedimos confirmar antes del 20 de enero de 2027.',
     },
     {
       question: 'Normas para la ceremonia',

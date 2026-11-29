@@ -45,9 +45,10 @@ export const guests: Record<string, Guest> = {
   'camila-ariana': { id: 'camila-ariana', name: 'Camila Ariana', passes: 1, gender: 'f' },
   agar: { id: 'agar', name: 'Agar', passes: 1, gender: 'f' },
   'tamara-y-rafael': { id: 'tamara-y-rafael', name: 'Tamara y Rafael', passes: 2 },
-  'giuliana-y-nicolas': { id: 'giuliana-y-nicolas', name: 'Giuliana y Nicolás', passes: 2 },
+  'giuliana-y-nicolas': { id: 'giuliana-y-nicolas', name: 'Giuliana', passes: 1, gender: 'f' },
   sergio: { id: 'sergio', name: 'Sergio', passes: 1, gender: 'm' },
   esther: { id: 'esther', name: 'Esther', passes: 1, gender: 'f' },
+  teresa: { id: 'teresa', name: 'Teresa', passes: 1, gender: 'f' },
 }
 
 // Invitado genérico cuando no hay ?id en la URL o no matchea.
