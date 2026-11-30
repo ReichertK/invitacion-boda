@@ -61,6 +61,7 @@ interface WishDoc {
 
 type Status = 'yes' | 'no' | 'pending'
 type Filter = 'all' | Status
+type PanelSection = 'responses' | 'planning'
 
 interface Row {
   id: string
@@ -205,6 +206,7 @@ function Dashboard({ user }: { user: User }) {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState<Filter>('all')
   const [search, setSearch] = useState('')
+  const [section, setSection] = useState<PanelSection>('responses')
 
   useEffect(() => {
     const stopRsvps = onSnapshot(
@@ -302,7 +304,7 @@ function Dashboard({ user }: { user: User }) {
         <div>
           <h1 className="font-heading text-3xl text-primary">Registro Real</h1>
           <p className="font-serif text-sm text-muted-foreground">
-            Confirmaciones y deseos · {wedding.dateLabel}
+            {section === 'responses' ? 'Confirmaciones y deseos' : 'Organización del día'} · {wedding.dateLabel}
           </p>
         </div>
         <Button
@@ -315,7 +317,30 @@ function Dashboard({ user }: { user: User }) {
         </Button>
       </header>
 
-      {loading ? (
+      <nav aria-label="Secciones del panel" className="mb-6 flex flex-wrap gap-3">
+        {([
+          { id: 'responses', label: 'Confirmaciones y deseos' },
+          { id: 'planning', label: 'Organización del día' },
+        ] as const).map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            aria-pressed={section === tab.id}
+            onClick={() => setSection(tab.id)}
+            className={`font-heading rounded-md border px-4 py-2 text-xs uppercase tracking-widest transition-colors ${
+              section === tab.id
+                ? 'border-primary bg-primary/10 text-primary'
+                : 'border-metal/30 text-metal hover:border-metal/60'
+            }`}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </nav>
+
+      {section === 'planning' ? (
+        <WeddingChecklist />
+      ) : loading ? (
         <div className="flex justify-center py-20">
           <Loader2 className="size-8 animate-spin text-primary" />
         </div>
@@ -343,8 +368,6 @@ function Dashboard({ user }: { user: User }) {
               value={String(stats.invitations)}
             />
           </div>
-
-          <WeddingChecklist />
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {(Object.keys(filterLabels) as Filter[]).map((key) => (
