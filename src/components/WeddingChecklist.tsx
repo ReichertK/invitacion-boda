@@ -35,6 +35,7 @@ interface ChecklistItem {
 interface ChecklistData {
   blocks: Record<string, { time: string }>
   items: Record<string, ChecklistItem>
+  notes: string
 }
 
 const invitedSeats = Object.values(guests).reduce((total, guest) => total + guest.passes, 0)
@@ -63,10 +64,10 @@ const blocks: BlockDefinition[] = [
   },
   {
     id: 'banquet',
-    title: 'Cambio de ropa, banquete y sobremesa',
+    title: 'Banquete y sobremesa',
     time: '13:00–16:00 aprox.',
     description:
-      'Al terminar la ceremonia, dar tiempo para cambiarse. Durante la sobremesa, organizar juegos y sorteos con los números de las llaves.',
+      'Al terminar la ceremonia, cada invitado que quiera puede cambiarse por su cuenta. Durante la sobremesa, organizar juegos y sorteos con los números de las llaves.',
     items: [{ id: 'raffle-prizes', label: 'Premios y dinámica de sorteos', initialQuantity: 1, unit: 'preparación' }],
   },
   {
@@ -106,7 +107,7 @@ const blocks: BlockDefinition[] = [
 ]
 
 function createInitialChecklist(): ChecklistData {
-  const initial: ChecklistData = { blocks: {}, items: {} }
+  const initial: ChecklistData = { blocks: {}, items: {}, notes: '' }
   for (const block of blocks) {
     initial.blocks[block.id] = { time: block.time }
     for (const item of block.items) {
@@ -123,6 +124,7 @@ function createInitialChecklist(): ChecklistData {
 function mergeChecklist(saved: DocumentData | undefined): ChecklistData {
   const merged = createInitialChecklist()
   if (!saved) return merged
+  if (typeof saved.notes === 'string') merged.notes = saved.notes
 
   for (const block of blocks) {
     const savedTime = saved.blocks?.[block.id]?.time
@@ -224,10 +226,11 @@ export default function WeddingChecklist() {
         <div>
           <h2 className="font-heading flex items-center gap-2 text-2xl text-primary">
             <ClipboardCheck className="size-5" strokeWidth={1.5} />
-            Checklist del día
+            Checklist de organización
           </h2>
           <p className="font-serif mt-1 text-sm text-muted-foreground">
-            Cantidades iniciales para {invitedSeats} lugares invitados; podés ajustarlas según las confirmaciones.
+            Para preparar todo antes del casamiento. Las cantidades por invitado cuentan los lugares reservados
+            ({invitedSeats}), no el número de invitaciones; ajustalas según las confirmaciones y el stock real.
           </p>
         </div>
         <p className="font-heading text-xs uppercase tracking-widest text-metal">
@@ -314,7 +317,7 @@ export default function WeddingChecklist() {
                           />
                         </label>
                         <label className="flex flex-col gap-1 text-[0.65rem] uppercase tracking-widest text-metal">
-                          Responsable
+                          Responsable (opcional)
                           <input
                             type="text"
                             value={value.responsible}
@@ -351,6 +354,27 @@ export default function WeddingChecklist() {
               </article>
             )
           })}
+          <article className="rounded-md border border-metal/30 bg-card/60 px-5 py-5 shadow-sm">
+            <h3 className="font-heading text-lg text-foreground">Imprevistos, excepciones y pendientes</h3>
+            <p className="font-serif mt-1 text-sm text-muted-foreground">
+              Anotá faltantes, indicaciones para invitados o cosas para sumar después, como comida, mozos o DJ.
+            </p>
+            <textarea
+              value={checklist.notes}
+              onChange={(event) =>
+                setChecklist((current) => ({ ...current, notes: event.target.value }))
+              }
+              onBlur={(event) => void saveField('notes', event.target.value)}
+              maxLength={5000}
+              rows={5}
+              placeholder="Ej.: hay 39 llaves para 40 lugares; no entregar X a tal invitado..."
+              className="font-serif mt-4 w-full resize-y rounded-md border border-metal/30 bg-background px-3 py-2 text-sm text-foreground outline-none focus-visible:border-primary"
+              aria-label="Notas para imprevistos, excepciones y pendientes"
+            />
+            <p className="mt-1 text-right text-xs text-metal">
+              {checklist.notes.length} / 5000 · Se guarda al salir del campo
+            </p>
+          </article>
         </div>
       )}
     </section>
