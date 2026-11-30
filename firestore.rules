@@ -80,6 +80,10 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    match /weddingChecklist/{checklistId} {
+      allow read, write: if isAdmin() && checklistId == 'wedding-day';
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

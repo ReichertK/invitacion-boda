@@ -27,6 +27,7 @@ import { app, db } from '@/lib/firebase'
 import { guests } from '@/data/guests'
 import { wedding } from '@/data/wedding'
 import { Button } from '@/components/ui/button'
+import WeddingChecklist from '@/components/WeddingChecklist'
 
 const auth = getAuth(app)
 
@@ -342,6 +343,8 @@ function Dashboard({ user }: { user: User }) {
               value={String(stats.invitations)}
             />
           </div>
+
+          <WeddingChecklist />
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {(Object.keys(filterLabels) as Filter[]).map((key) => (
